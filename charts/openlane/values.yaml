@@ -1133,3 +1133,7 @@ riverboatui:
   # Port for the UI service
   servicePort: 8080
   secretName: riverboatui-app-secret
+  # PodDisruptionBudget configuration
+pdb:
+  enabled: true
+  minAvailable: 1
