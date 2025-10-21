@@ -1,0 +1,18 @@
+{{- if .Values.pdb.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "openlane.fullname" . }}
+  labels:
+    {{- include "openlane.labels" . | nindent 4 }}
+spec:
+  # Specify the minimum number of pods that must be available after the eviction.
+  # This is a sensible default to ensure the service is never fully down.
+  minAvailable: {{ .Values.pdb.minAvailable | default 1 }}
+  # This selector tells the PDB which pods it should apply to.
+  # It must match the labels of the pods in the Deployment.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "openlane.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
